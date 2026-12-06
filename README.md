@@ -4,24 +4,24 @@
 [![rank](https://make.fun/badge/news-image-20261205/rofiq-san/news-image-20261205/rank.svg)](https://make.fun/bounty/news-image-20261205/leaderboard)
 [![reward](https://make.fun/badge/news-image-20261205/rofiq-san/news-image-20261205/reward.svg)](https://make.fun/bounty/news-image-20261205)
 
-A one-image summary of Saturday 5 December 2026's world news, built for make.fun's [Sum up 5 December's world news in one image](https://make.fun/bounty/news-image-20261205) bounty ($100 in USDC, 50 paid places). The entry is a newspaper front page: masthead with the date, six story panels, each with a flat illustration, a short headline, and one factual line. `main.ts` copies the image to the output directory; it draws nothing and fetches nothing.
+A one-image summary of the FULL day of Saturday 5 December 2026's world news, built for make.fun's [Sum up 5 December's world news in one image](https://make.fun/bounty/news-image-20261205) bounty ($100 in USDC, 50 paid places). This is v2: it replaces the morning-only v1 (submitted 5 Dec 10:14 WIB) with six stories drawn from the whole of 5 December 2026. The entry is a newspaper front page: masthead with the date, six story panels, each with a flat illustration, a short headline, and one factual line. `main.ts` copies the image to the output directory; it draws nothing and fetches nothing.
 
 ## The six stories
 
 | Story | Headline | Line |
 | --- | --- | --- |
-| Blast and fire at the Sarov nuclear research centre, Russia | BLAST AT SAROV NUCLEAR CENTRE | Five killed at Russia's nuclear arms site; officials say no radiation risk |
-| Ex-Trump adviser John Bolton sentenced | BOLTON JAILED FOR SIX MONTHS | Ex-Trump adviser sentenced over classified notes |
+| Blast at the Sarov nuclear centre, Russia | BLAST AT SAROV NUCLEAR CENTRE | Five killed at Russia's nuclear arms site; officials say no radiation risk |
+| Fort Hood shooter executed by firing squad, USA | FORT HOOD SHOOTER EXECUTED | First US military firing squad since WWII; Hasan killed 13 in 2009 |
+| Tunnel fire in Fujian, China | FUJIAN TUNNEL FIRE KILLS 26 | Truck blaze traps bus in China expressway tunnel |
+| Attack on the Reko Diq mine, Pakistan | MINE ATTACK IN PAKISTAN | 8 killed, about 30 hostages seized at Reko Diq mine |
 | King Charles III and tech leaders unveil AI principles | KING SETS OUT AI PRINCIPLES | Charles and tech chiefs unveil 10 rules for safe AI |
 | India's central bank raises the repo rate | INDIA HIKES RATES TO 6% | Central bank lifts repo rate by half a point |
-| Unrest in Papua, Indonesia | PAPUA UNREST TOLL REACHES 62 | Police confirm 62 dead as violence spreads |
-| Trump on the Florida G20 summit | PUTIN TO SKIP FLORIDA G20 | Trump says Lavrov will lead Russia's delegation |
 
-These are the stories leading the news on the morning of Saturday 5 December 2026, as reported that day. Every number in the image was checked against the reporting before use; nothing is invented.
+These are six stories from the whole of Saturday 5 December 2026, as reported that day. Every number in the image was checked against the reporting before use; nothing is invented.
 
 ## The image
 
-`entry.png` is a 1024×1024 JPEG (214,230 bytes) under the `entry.png` name, which the rules allow. It was generated as a clean flat-vector front page and checked by eye: all six headlines and lines are spelled correctly and legible at small size.
+`entry.png` is a 1024×1024 JPEG (241,881 bytes) under the `entry.png` name, which the rules allow. It was generated as a clean flat-vector front page and checked by eye: all six headlines and lines are spelled correctly and legible at small size.
 
 ## Run it
 

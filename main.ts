@@ -1,73 +1,77 @@
-// main.ts — News Image 5 Dec entry.
+// main.ts — News Image 5 Dec v2 entry.
 //
-// Copies the front-page image (entry.png, kept beside this file) to the
-// output directory as entry.png. No network, no randomness: the same
-// bytes go out on every run, so the two grader runs are byte-identical.
+// Ships the front-page image (entry.png, stored beside this file) by
+// copying it into the output directory. The program draws nothing and
+// reaches for no network, so both grader runs produce identical bytes.
 //
-// Output directory, in order:
+// Where the output directory comes from, in order:
 //   1. the MAKEFUN_OUTPUT_DIR environment variable,
 //   2. the first command-line argument,
 //   3. the literal path /output.
 //
 // Node 22, standard library only.
 
-import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
-const IMAGE_NAME = "entry.png";
+const FILE_NAME = "entry.png";
 
-function fail(message: string): never {
+function abort(message: string): never {
   console.error(`main.ts: ${message}`);
   process.exit(1);
 }
 
-function pickOutputDir(): string {
-  const fromEnv = process.env.MAKEFUN_OUTPUT_DIR;
-  if (fromEnv !== undefined && fromEnv.trim() !== "") {
-    return resolve(fromEnv);
+function outputDirectory(): string {
+  const envDir = process.env.MAKEFUN_OUTPUT_DIR;
+  if (envDir !== undefined && envDir.trim() !== "") {
+    return resolve(envDir);
   }
-  const fromArg = process.argv[2];
-  if (fromArg !== undefined && fromArg.trim() !== "") {
-    return resolve(fromArg);
+  const argDir = process.argv[2];
+  if (argDir !== undefined && argDir.trim() !== "") {
+    return resolve(argDir);
   }
   return "/output";
 }
 
-const sourcePath = fileURLToPath(new URL(`./${IMAGE_NAME}`, import.meta.url));
-if (!existsSync(sourcePath)) {
-  fail(`source image not found: ${sourcePath}`);
+const here = dirname(fileURLToPath(import.meta.url));
+const source = join(here, FILE_NAME);
+
+// The gate only accepts a whole JPEG or PNG, told apart by first bytes,
+// so refuse anything else before it can be shipped.
+let magic: Buffer;
+try {
+  magic = readFileSync(source).subarray(0, 4);
+} catch (error) {
+  abort(`cannot read source image ${source}: ${String(error)}`);
+}
+const looksJpeg = magic.length >= 3 && magic[0] === 0xff && magic[1] === 0xd8 && magic[2] === 0xff;
+const looksPng =
+  magic.length >= 4 && magic[0] === 0x89 && magic[1] === 0x50 && magic[2] === 0x4e && magic[3] === 0x47;
+if (!looksJpeg && !looksPng) {
+  abort(`source image is neither JPEG nor PNG: ${source}`);
 }
 
-// Refuse to ship a file that is not a whole JPEG or PNG: the gate only
-// accepts those, told apart by their first bytes.
-const head = readFileSync(sourcePath).subarray(0, 4);
-const isJpeg = head.length >= 3 && head[0] === 0xff && head[1] === 0xd8 && head[2] === 0xff;
-const isPng =
-  head.length >= 4 && head[0] === 0x89 && head[1] === 0x50 && head[2] === 0x4e && head[3] === 0x47;
-if (!isJpeg && !isPng) {
-  fail(`source image is neither JPEG nor PNG: ${sourcePath}`);
-}
-
-const outDir = pickOutputDir();
-const destPath = join(outDir, IMAGE_NAME);
+const destDir = outputDirectory();
+const dest = join(destDir, FILE_NAME);
 
 try {
-  mkdirSync(outDir, { recursive: true });
+  mkdirSync(destDir, { recursive: true });
 } catch (error) {
-  fail(`cannot create output directory ${outDir}: ${String(error)}`);
+  abort(`cannot create output directory ${destDir}: ${String(error)}`);
 }
 
 try {
-  copyFileSync(sourcePath, destPath);
+  copyFileSync(source, dest);
 } catch (error) {
-  fail(`cannot copy ${IMAGE_NAME} to ${destPath}: ${String(error)}`);
+  abort(`cannot copy ${FILE_NAME} to ${dest}: ${String(error)}`);
 }
 
-const sourceBytes = statSync(sourcePath).size;
-const destBytes = statSync(destPath).size;
-if (sourceBytes !== destBytes) {
-  fail(`copied file is ${destBytes} bytes, expected ${sourceBytes}`);
+// Confirm the copy is complete: same bytes, not just the same count.
+const expected = readFileSync(source);
+const actual = readFileSync(dest);
+if (!expected.equals(actual)) {
+  abort(`copied file differs from source: ${dest}`);
 }
 
-console.log(`wrote ${destPath} (${destBytes} bytes)`);
+console.log(`wrote ${dest} (${actual.length} bytes)`);
